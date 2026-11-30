@@ -51,7 +51,7 @@ defmodule Server.MixProject do
       # module (the previous quote-fetch dep had been pulling both
       # transitively).
       {:httpoison, "~> 2.3"},
-      {:poison, "~> 5.0"},
+      {:poison, "~> 6.0"},
       {:number, "~> 1.0.3"},
       {:quantum, "~> 3.0"},
       {:core, in_umbrella: true},
