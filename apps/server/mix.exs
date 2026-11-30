@@ -60,7 +60,7 @@ defmodule Server.MixProject do
       {:websock, "~> 0.5"},
       {:mock, "~> 0.3.0", only: :test},
       {:ex_doc, "~> 0.21", only: :dev, runtime: false},
-      {:req, "~> 0.5.17"}
+      {:req, "~> 0.7.5"}
     ]
   end
 end
