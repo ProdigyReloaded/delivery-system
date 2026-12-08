@@ -45,13 +45,13 @@ defmodule Server.MixProject do
       {:crc, "~> 0.10.4"},
       {:enum_type, "~> 1.1.0"},
       {:calendar, "~> 1.0.0"},
-      {:timex, "~> 3.0"},
+      {:timex, "~> 4.0"},
       {:pbkdf2_elixir, "~> 1.0"},
       # Explicit HTTP + JSON deps for the in-repo DowJones.Api client
       # module (the previous quote-fetch dep had been pulling both
       # transitively).
       {:httpoison, "~> 2.3"},
-      {:poison, "~> 5.0"},
+      {:poison, "~> 6.0"},
       {:number, "~> 1.0.3"},
       {:quantum, "~> 3.0"},
       {:core, in_umbrella: true},
