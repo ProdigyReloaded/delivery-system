@@ -49,6 +49,22 @@ footer p.small {
 	font-size: 0.7rem;
 }
 
+/* Signup reveal: the DOS client needs a keyboard, so touch devices get a
+   note instead of the sign-on button. */
+.signup-done-touch {
+	display: none;
+}
+
+@media (pointer: coarse) {
+	.signup-done-desktop {
+		display: none;
+	}
+
+	.signup-done-touch {
+		display: block;
+	}
+}
+
 .home-logo {
 	background-color: #ffc107;
 }

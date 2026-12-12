@@ -168,5 +168,16 @@ defmodule Prodigy.Portal.StartLive.SignupWizardTest do
       assert html =~ "not available"
       assert has_element?(view, "button[type='submit'][disabled]")
     end
+
+    test "reveal offers the sign-on button and a touch-device note", %{conn: conn} do
+      {:ok, view, _html} = live(conn, ~p"/signup")
+      view |> element("button[phx-click='choose'][phx-value-mode='random']") |> render_click()
+      view |> element("button[phx-click='commit']") |> render_click()
+
+      # Both render; style.css shows one or the other by (pointer: coarse),
+      # since the DOS client can't be used without a keyboard.
+      assert has_element?(view, ".signup-done-desktop form[action='/signup/done']")
+      assert has_element?(view, ".signup-done-touch", "Sign on at a computer")
+    end
   end
 end

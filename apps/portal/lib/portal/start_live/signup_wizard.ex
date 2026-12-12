@@ -385,14 +385,22 @@ defmodule Prodigy.Portal.StartLive.SignupWizard do
         <code class="fs-3">{@committed_password}</code>
       </div>
 
-      <form action={~p"/signup/done"} method="post" class="mb-0">
-        <input type="hidden" name="_csrf_token" value={Plug.CSRFProtection.get_csrf_token()} />
-        <input type="hidden" name="password" value={@committed_password} />
-        <input type="hidden" name="user_id" value={@committed_user_id} />
-        <button type="submit" class="btn btn-primary btn-lg">
-          Take me to the sign-on screen
-        </button>
-      </form>
+      <%!-- The DOS client needs a keyboard, so a touch device gets a note
+           in place of the sign-on button and the password stays on screen.
+           style.css picks one by (pointer: coarse). --%>
+      <div class="signup-done-desktop">
+        <form action={~p"/signup/done"} method="post" class="mb-0">
+          <input type="hidden" name="_csrf_token" value={Plug.CSRFProtection.get_csrf_token()} />
+          <input type="hidden" name="password" value={@committed_password} />
+          <input type="hidden" name="user_id" value={@committed_user_id} />
+          <button type="submit" class="btn btn-primary btn-lg">
+            Take me to the sign-on screen
+          </button>
+        </form>
+      </div>
+      <p class="signup-done-touch fw-semibold mb-0">
+        You're all set. Sign on at a computer with this ID and password.
+      </p>
     </div>
     """
   end
