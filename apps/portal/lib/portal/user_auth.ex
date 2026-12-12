@@ -19,6 +19,10 @@ defmodule Prodigy.Portal.UserAuth do
   import Plug.Conn
   import Phoenix.Controller
 
+  import Ecto.Query
+
+  alias Prodigy.Core.Data.Repo
+  alias Prodigy.Core.Data.Service.User, as: ServiceUser
   alias Prodigy.Portal.Accounts
   alias Prodigy.Portal.Accounts.Scope
 
@@ -44,8 +48,15 @@ defmodule Prodigy.Portal.UserAuth do
   @doc """
   Logs the user in.
 
-  Redirects to the session's `:user_return_to` path
-  or falls back to the `signed_in_path/1`.
+  Redirects to the session's `:user_return_to` path. Without one, a
+  fresh sign-in by a portal user who has no service account yet (and
+  may create one) goes to the signup wizard; anything else falls back
+  to `signed_in_path/1`.
+
+  The return path lives in the browser's session cookie, so it is lost
+  when an emailed link opens in a different browser than the one that
+  started (a phone's mail app, for instance). The wizard fallback keeps
+  that case from stranding a new user on the home page.
   """
   def log_in_user(conn, user, params \\ %{}) do
     user_return_to = get_session(conn, :user_return_to)
@@ -65,8 +76,34 @@ defmodule Prodigy.Portal.UserAuth do
 
     conn
     |> create_or_extend_session(user, params)
-    |> redirect(to: user_return_to || signed_in_path(conn))
+    |> redirect(to: user_return_to || fallback_path(conn, user))
   end
+
+  defp fallback_path(conn, user) do
+    if fresh_sign_in?(conn) and needs_service_account?(user) do
+      ~p"/signup"
+    else
+      signed_in_path(conn)
+    end
+  end
+
+  defp fresh_sign_in?(conn) do
+    not match?(%{assigns: %{current_scope: %Scope{user: %{}}}}, conn)
+  end
+
+  defp needs_service_account?(%{id: portal_user_id, service_user_quota: quota})
+       when is_integer(quota) and quota > 0 do
+    today = Date.utc_today()
+
+    not Repo.exists?(
+      from(u in ServiceUser,
+        where: u.portal_user_id == ^portal_user_id,
+        where: is_nil(u.date_deleted) or u.date_deleted > ^today
+      )
+    )
+  end
+
+  defp needs_service_account?(_), do: false
 
   @doc """
   Logs the user out.

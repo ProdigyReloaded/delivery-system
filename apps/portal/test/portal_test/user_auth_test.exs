@@ -40,7 +40,7 @@ defmodule Prodigy.Portal.UserAuthTest do
       conn = UserAuth.log_in_user(conn, user)
       assert token = get_session(conn, :user_token)
       assert get_session(conn, :live_socket_id) == "users_sessions:#{Base.url_encode64(token)}"
-      assert redirected_to(conn) == ~p"/"
+      assert redirected_to(conn) == ~p"/signup"
       assert Accounts.get_user_by_session_token(token)
     end
 
@@ -87,6 +87,31 @@ defmodule Prodigy.Portal.UserAuthTest do
       assert %{value: signed_token, max_age: max_age} = conn.resp_cookies[@remember_me_cookie]
       assert signed_token != get_session(conn, :user_token)
       assert max_age == @remember_me_cookie_max_age
+    end
+
+    test "sends a user with no service account to the signup wizard", %{conn: conn, user: user} do
+      conn = UserAuth.log_in_user(conn, user)
+      assert redirected_to(conn) == ~p"/signup"
+    end
+
+    test "sends a user who already has a service account home", %{conn: conn, user: user} do
+      {:ok, _} =
+        Prodigy.Core.Data.Service.Enroller.create_subscriber("UAFB01", "SECRET",
+          portal_user_id: user.id
+        )
+
+      conn = UserAuth.log_in_user(conn, user)
+      assert redirected_to(conn) == ~p"/"
+    end
+
+    test "sends a user with no service account quota home", %{conn: conn, user: user} do
+      conn = UserAuth.log_in_user(conn, %{user | service_user_quota: 0})
+      assert redirected_to(conn) == ~p"/"
+    end
+
+    test "a stored return path wins over the signup fallback", %{conn: conn, user: user} do
+      conn = conn |> put_session(:user_return_to, "/faq") |> UserAuth.log_in_user(user)
+      assert redirected_to(conn) == "/faq"
     end
 
     test "redirects to settings when user is already logged in", %{conn: conn, user: user} do

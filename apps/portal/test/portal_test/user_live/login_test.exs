@@ -172,7 +172,7 @@ defmodule Prodigy.Portal.UserLive.LoginTest do
         )
 
       conn = submit_form(form, conn)
-      assert redirected_to(conn) == ~p"/"
+      assert redirected_to(conn) == ~p"/signup"
     end
 
     test "invalid credentials return to login with a flash", %{conn: conn} do
