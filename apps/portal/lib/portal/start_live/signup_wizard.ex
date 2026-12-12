@@ -296,6 +296,14 @@ defmodule Prodigy.Portal.StartLive.SignupWizard do
       <button type="button" class="btn btn-outline-secondary" phx-click="regenerate">
         Try another
       </button>
+      <button
+        type="button"
+        class="btn btn-outline-secondary"
+        phx-click="choose"
+        phx-value-mode="custom"
+      >
+        Let me pick
+      </button>
       <button type="button" class="btn btn-primary ms-auto" phx-click="commit" disabled={@committing?}>
         Use this id
       </button>

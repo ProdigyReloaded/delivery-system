@@ -62,6 +62,19 @@ defmodule Prodigy.Portal.StartLive.SignupWizardTest do
       assert html =~ "household_id"
       assert has_element?(view, "input[name='household_id']")
     end
+
+    test "random pick can switch to custom and back", %{conn: conn} do
+      {:ok, view, _html} = live(conn, ~p"/signup")
+      view |> element("button[phx-click='choose'][phx-value-mode='random']") |> render_click()
+
+      html = view |> element("button", "Let me pick") |> render_click()
+      assert has_element?(view, "input[name='household_id']")
+      refute html =~ ~r/[A-Z]{4}\d{2}A/
+
+      html = view |> element("button", "Actually, surprise me") |> render_click()
+      refute has_element?(view, "input[name='household_id']")
+      assert html =~ ~r/[A-Z]{4}\d{2}A/
+    end
   end
 
   describe "custom pick validation" do
