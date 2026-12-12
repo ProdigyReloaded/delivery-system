@@ -38,7 +38,7 @@ defmodule Prodigy.Portal.InvitationControllerTest do
 
       conn = get(conn, ~p"/users/confirm/#{encoded}")
 
-      assert redirected_to(conn) == ~p"/"
+      assert redirected_to(conn) == ~p"/signup"
       assert get_session(conn, :user_token)
       assert Accounts.get_user_by_email(email)
       refute Repo.get_by(UserToken, sent_to: email, context: "signup_invitation")
@@ -54,7 +54,7 @@ defmodule Prodigy.Portal.InvitationControllerTest do
 
       conn = get(conn, ~p"/users/confirm/#{encoded}")
 
-      assert redirected_to(conn) == ~p"/"
+      assert redirected_to(conn) == ~p"/signup"
       assert [%{provider: :google, provider_uid: "g-link"}] = Accounts.list_identities(user)
     end
 
@@ -75,13 +75,13 @@ defmodule Prodigy.Portal.InvitationControllerTest do
       Repo.insert!(token_b)
 
       conn_a = get(conn, ~p"/users/confirm/#{encoded_a}")
-      assert redirected_to(conn_a) == ~p"/"
+      assert redirected_to(conn_a) == ~p"/signup"
       user = Accounts.get_user_by_email(email)
       assert user
 
       conn_b = get(build_conn(), ~p"/users/confirm/#{encoded_b}")
 
-      assert redirected_to(conn_b) == ~p"/"
+      assert redirected_to(conn_b) == ~p"/signup"
       assert get_session(conn_b, :user_token)
       # Same account, not a second registration.
       assert Accounts.get_user_by_email(email).id == user.id
@@ -101,7 +101,7 @@ defmodule Prodigy.Portal.InvitationControllerTest do
 
       conn = get(conn, ~p"/users/confirm/#{encoded}")
 
-      assert redirected_to(conn) == ~p"/"
+      assert redirected_to(conn) == ~p"/signup"
       assert get_session(conn, :user_token)
       assert Accounts.get_user_by_email(email).id == user.id
     end
