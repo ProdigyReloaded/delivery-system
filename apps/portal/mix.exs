@@ -28,7 +28,7 @@ defmodule Prodigy.Portal.MixProject do
 
   defp deps do
     [
-      {:pbkdf2_elixir, "~> 1.4"},
+      {:pbkdf2_elixir, "~> 3.0"},
       {:phoenix, "~> 1.7"},
       {:phoenix_ecto, "~> 4.5"},
       {:phoenix_html, "~> 4.0"},
