@@ -29,7 +29,7 @@ defmodule Prodigy.Core.MixProject do
   defp deps do
     [
       {:ecto_sql, "~> 3.0"},
-      {:postgrex, "~> 0.17.1"},
+      {:postgrex, "~> 0.23.0"},
       {:pbkdf2_elixir, "~> 1.4"},
       # Shared Prodigy.Core.PubSub for cross-app runtime events
       # (e.g. SessionManager broadcasts logon/logoff to admin LVs).
